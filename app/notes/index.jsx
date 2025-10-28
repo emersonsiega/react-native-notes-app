@@ -69,6 +69,24 @@ const NoteScreen = () => {
     ]);
   };
 
+  const editNote = async (id, text) => {
+    if (!text) {
+      Alert.alert("Error", "Note text cannot be empty");
+      return;
+    }
+
+    const response = await noteService.updateNote(id, text);
+    if (response.error) {
+      Alert.alert("Error", response.error);
+    } else {
+      setNotes((previousNotes) =>
+        previousNotes.map((note) =>
+          note.$id === id ? { ...note, text: response.data.text } : note
+        )
+      );
+    }
+  };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -76,7 +94,7 @@ const NoteScreen = () => {
       ) : (
         <>
           {error && <Text style={styles.errorText}>{error}</Text>}
-          <NoteList notes={notes} onDelete={deleteNote} />
+          <NoteList notes={notes} onDelete={deleteNote} onEdit={editNote} />
         </>
       )}
       <TouchableOpacity

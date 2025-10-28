@@ -13,6 +13,7 @@ const databaseService = {
       return { error: error.message };
     }
   },
+  
   async createDocument(databaseId, collectionId, data, id = null) {
     try {
       return await table.createRow({
@@ -26,6 +27,21 @@ const databaseService = {
       return { error: error.message };
     }
   },
+
+  async updateDocument(databaseId, collectionId, id, data) {
+    try {
+      return await table.updateRow({
+        databaseId,
+        tableId: collectionId,
+        rowId: id,
+        data,
+      });
+    } catch (error) {
+      console.error("Error updating document:", error.message);
+      return { error: error.message };
+    }
+  },
+
   async deleteDocument(databaseId, collectionId, id) {
     try {
       await table.deleteRow({

@@ -35,6 +35,17 @@ const noteService = {
     return { data: response };
   },
 
+  async updateNote(id, text) {
+    const response = await databaseService.updateDocument(dbID, colID, id, {
+      text: text,
+    });
+    if (response?.error) {
+      return { error: response.error };
+    }
+
+    return { data: response };
+  },
+
   async deleteNote(id) {
     const response = await databaseService.deleteDocument(dbID, colID, id);
     if (response?.error) {
