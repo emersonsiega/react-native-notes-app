@@ -34,6 +34,15 @@ const noteService = {
 
     return { data: response };
   },
+
+  async deleteNote(id) {
+    const response = await databaseService.deleteDocument(dbID, colID, id);
+    if (response?.error) {
+      return { error: response.error };
+    }
+
+    return { success: true };
+  },
 };
 
 export default noteService;

@@ -26,6 +26,19 @@ const databaseService = {
       return { error: error.message };
     }
   },
+  async deleteDocument(databaseId, collectionId, id) {
+    try {
+      await table.deleteRow({
+        databaseId,
+        tableId: collectionId,
+        rowId: id,
+      });
+      return { success: true };
+    } catch (error) {
+      console.error("Error deleting document:", error.message);
+      return { error: error.message };
+    }
+  },
 };
 
 export default databaseService;
