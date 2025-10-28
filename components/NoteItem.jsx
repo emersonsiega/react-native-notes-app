@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { colors } from "../constants/theme";
 
 const NoteItem = ({ note, onDelete, onEdit }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -59,17 +60,23 @@ const styles = StyleSheet.create({
   noteItem: {
     flexDirection: "row",
     justifyContent: "space-between",
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.backgroundCard,
     padding: 15,
     borderRadius: 5,
     marginVertical: 5,
   },
   noteText: {
     fontSize: 18,
+    color: colors.text,
+  },
+  input: {
+    fontSize: 18,
+    color: colors.text,
+    flex: 1,
   },
   delete: {
     fontSize: 18,
-    color: "red",
+    color: colors.error,
   },
   actions: {
     flexDirection: "row",
@@ -77,7 +84,7 @@ const styles = StyleSheet.create({
   edit: {
     fontSize: 18,
     marginRight: 10,
-    color: "blue",
+    color: colors.primary,
   },
 });
 

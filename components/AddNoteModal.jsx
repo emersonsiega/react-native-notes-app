@@ -6,6 +6,7 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
+import { colors } from "../constants/theme";
 
 const AddNoteModal = ({
   modalVisible,
@@ -50,12 +51,12 @@ const AddNoteModal = ({
 const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.5)",
+    backgroundColor: colors.modalOverlay,
     justifyContent: "center",
     alignItems: "center",
   },
   modalContent: {
-    backgroundColor: "#fff",
+    backgroundColor: colors.background,
     padding: 20,
     borderRadius: 10,
     width: "80%",
@@ -65,10 +66,11 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: 10,
     textAlign: "center",
+    color: colors.text,
   },
   input: {
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: colors.border,
     borderRadius: 8,
     padding: 10,
     fontSize: 16,
@@ -79,7 +81,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   cancelButton: {
-    backgroundColor: "#ccc",
+    backgroundColor: colors.cancel,
     padding: 10,
     borderRadius: 5,
     flex: 1,
@@ -88,10 +90,10 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     fontSize: 16,
-    color: "#333",
+    color: colors.text,
   },
   saveButton: {
-    backgroundColor: "#007bff",
+    backgroundColor: colors.primary,
     padding: 10,
     borderRadius: 5,
     flex: 1,
@@ -99,7 +101,7 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     fontSize: 16,
-    color: "#fff",
+    color: colors.white,
   },
 });
 

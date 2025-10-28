@@ -1,19 +1,20 @@
 import { table } from "./appwrite";
 
 const databaseService = {
-  async listDocuments(databaseId, collectionId) {
+  async listDocuments(databaseId, collectionId, queries = []) {
     try {
       const response = await table.listRows({
         databaseId,
         tableId: collectionId,
+        queries,
       });
-      return response.rows || [];
+      return { data: response.rows || [], error: null };
     } catch (error) {
       console.error("Error fetching documents:", error.message);
       return { error: error.message };
     }
   },
-  
+
   async createDocument(databaseId, collectionId, data, id = null) {
     try {
       return await table.createRow({

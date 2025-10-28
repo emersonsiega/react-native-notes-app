@@ -1,20 +1,27 @@
-import { ID } from "react-native-appwrite";
+import { ID, Query } from "react-native-appwrite";
 import databaseService from "./databaseService";
 
 const dbID = process.env.EXPO_PUBLIC_APPWRITE_DB_ID;
 const colID = process.env.EXPO_PUBLIC_APPWRITE_COL_NOTES_ID;
 
 const noteService = {
-  async getNotes() {
-    const response = await databaseService.listDocuments(dbID, colID);
-    if (response.error) {
-      return { error: response.error };
+  async getNotes(userId) {
+    if (!userId) {
+      console.error("Error: Missing userId in getNotes");
+      return { data: [], error: "userId is missing" };
     }
 
-    return { data: response };
+    try {
+      return await databaseService.listDocuments(dbID, colID, [
+        Query.equal("user_id", userId),
+      ]);
+    } catch (error) {
+      console.log("Error fetching notes", error.message);
+      return { data: [], error: error.message };
+    }
   },
 
-  async addNote(text) {
+  async addNote(userId, text) {
     if (!text) {
       return { error: "Note text cannot be empty" };
     }
@@ -24,6 +31,7 @@ const noteService = {
       colID,
       {
         text: text,
+        user_id: userId,
       },
       ID.unique()
     );

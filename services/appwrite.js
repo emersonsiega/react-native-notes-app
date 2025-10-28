@@ -1,14 +1,6 @@
 import { Platform } from "react-native";
-import { Client, Databases, TablesDB } from "react-native-appwrite";
-
-const config = {
-  endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT,
-  projectId: process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID,
-  databaseId: process.env.EXPO_PUBLIC_APPWRITE_DB_ID,
-  col: {
-    notes: process.env.EXPO_PUBLIC_APPWRITE_COL_NOTES_ID,
-  },
-};
+import { Account, Client, Databases, TablesDB } from "react-native-appwrite";
+import config from "../constants/config";
 
 const client = new Client()
   .setEndpoint(config.endpoint)
@@ -26,4 +18,6 @@ switch (Platform.OS) {
 const database = new Databases(client);
 const table = new TablesDB(client);
 
-export { client, config, database, table };
+const account = new Account(client);
+
+export { account, client, config, database, table };
