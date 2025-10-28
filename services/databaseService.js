@@ -1,0 +1,31 @@
+import { table } from "./appwrite";
+
+const databaseService = {
+  async listDocuments(databaseId, collectionId) {
+    try {
+      const response = await table.listRows({
+        databaseId,
+        tableId: collectionId,
+      });
+      return response.rows || [];
+    } catch (error) {
+      console.error("Error fetching documents:", error.message);
+      return { error: error.message };
+    }
+  },
+  async createDocument(databaseId, collectionId, data, id = null) {
+    try {
+      return await table.createRow({
+        databaseId,
+        tableId: collectionId,
+        rowId: id || undefined,
+        data,
+      });
+    } catch (error) {
+      console.error("Error creating document:", error.message);
+      return { error: error.message };
+    }
+  },
+};
+
+export default databaseService;
